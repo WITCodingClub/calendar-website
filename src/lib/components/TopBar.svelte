@@ -11,7 +11,6 @@
 		{ path: '/', label: 'Home' },
 		{ path: '/about', label: 'About' },
 		{ path: '/guides', label: 'Guides' },
-		{ path: '/catalog', label: 'Catalog' },
 		{ path: '/changelog', label: 'Changelog' },
 		{ path: '/contact', label: 'Contact' }
 	];
@@ -68,8 +67,6 @@
 			<Button for="seg-b" variant="filled">About</Button>
 			<input type="radio" name="seg" id="seg-e" bind:group={$selected} value="/guides" />
 			<Button for="seg-e" variant="filled">Guides</Button>
-			<input type="radio" name="seg" id="seg-f" bind:group={$selected} value="/catalog" />
-			<Button for="seg-f" variant="filled">Catalog</Button>
 			<input type="radio" name="seg" id="seg-d" bind:group={$selected} value="/changelog" />
 			<Button for="seg-d" variant="filled">Changelog</Button>
 			<input type="radio" name="seg" id="seg-c" bind:group={$selected} value="/contact" />
