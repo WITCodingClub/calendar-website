@@ -36,25 +36,37 @@
 	const outX = writable(0);
 	const activeTransitions = writable(0);
 	const skipAnim = writable(false);
+	const noSlide = writable(false);
+	const animate = $derived(!$skipAnim && !$noSlide);
+
+	// A page that is not listed, such as /catalog/courses/COMP1000, takes the
+	// place of the closest listed page above it.
+	function orderIndex(path: string) {
+		if (path === '/') return 0;
+		for (let p = path; p; p = p.slice(0, p.lastIndexOf('/'))) {
+			const idx = order.indexOf(p);
+			if (idx !== -1) return idx;
+		}
+		return -1;
+	}
 
 	beforeNavigate(({ from, to }) => {
-		const fromPath = from?.url.pathname ?? page.url.pathname;
-		const toPath = to?.url.pathname ?? page.url.pathname;
-		const fromIdx = order.indexOf(fromPath);
-		const toIdx = order.indexOf(toPath);
-		if (fromIdx !== -1 && toIdx !== -1) {
-			const forward = toIdx > fromIdx;
-			const dist = browser ? Math.ceil(window.innerWidth) : 120;
-			inX.set(forward ? dist : -dist);
-			outX.set(forward ? -dist : dist);
-		} else {
-			inX.set(0);
-			outX.set(0);
-		}
+		const fromIdx = orderIndex(from?.url.pathname ?? page.url.pathname);
+		const toIdx = orderIndex(to?.url.pathname ?? page.url.pathname);
+		// Without a direction to slide in, the pages would sit on top of each
+		// other for the whole transition, so swap them at once instead.
+		noSlide.set(fromIdx === -1 || toIdx === -1 || fromIdx === toIdx);
+		if (get(noSlide)) return;
+		const forward = toIdx > fromIdx;
+		const dist = browser ? Math.ceil(window.innerWidth) : 120;
+		inX.set(forward ? dist : -dist);
+		outX.set(forward ? -dist : dist);
 	});
 
-	selected.subscribe(() => {
-		if (get(activeTransitions) > 0) {
+	// The top bar also sets the value to the path it has just arrived at, which
+	// is not a new navigation, so it must not cut the transition short.
+	selected.subscribe((value) => {
+		if (value !== page.url.pathname && get(activeTransitions) > 0) {
 			activeTransitions.set(0);
 			skipAnim.set(true);
 			setTimeout(() => skipAnim.set(false));
@@ -89,14 +101,14 @@
 >
 	{#key page.url.pathname}
 		<div
-			in:fly={{ x: $inX, opacity: 1, duration: $skipAnim ? 0 : 500, easing: cubicInOut }}
-			out:fly={{ x: $outX, opacity: 1, duration: $skipAnim ? 0 : 500, easing: cubicInOut }}
+			in:fly={{ x: $inX, opacity: 1, duration: animate ? 500 : 0, easing: cubicInOut }}
+			out:fly={{ x: $outX, opacity: 1, duration: animate ? 500 : 0, easing: cubicInOut }}
 			onintrostart={() => activeTransitions.update((n) => n + 1)}
 			onoutrostart={() => activeTransitions.update((n) => n + 1)}
 			onintroend={() => activeTransitions.update((n) => Math.max(0, n - 1))}
 			onoutroend={() => activeTransitions.update((n) => Math.max(0, n - 1))}
-			class:absolute={$activeTransitions > 0 && !$skipAnim}
-			class:inset-0={$activeTransitions > 0 && !$skipAnim}
+			class:absolute={$activeTransitions > 0 && animate}
+			class:inset-0={$activeTransitions > 0 && animate}
 			class="flex-1"
 		>
 			{@render children()}

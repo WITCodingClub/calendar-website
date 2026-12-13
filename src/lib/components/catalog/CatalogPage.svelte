@@ -1,8 +1,10 @@
 <script lang="ts">
 	// The frame of a /catalog page: the title, an optional line under it, a
-	// link back, and the body. The styles here apply to every catalog page.
+	// button back, and the body. The styles here apply to every catalog page.
+	import { selected } from '$lib/store.svelte';
 	import type { Snippet } from 'svelte';
 	import { resolve } from '$app/paths';
+	import { Button } from 'm3-svelte';
 
 	let {
 		title,
@@ -18,15 +20,26 @@
 </script>
 
 <div class="mt-12 md:mt-24 px-4 gap-3 flex flex-col items-center text-center">
-	{#if back}
-		<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- The caller resolves the path. -->
-		<a class="back text-secondary" href={back.href}>← {back.label}</a>
-	{/if}
 	<h1 class="roboto-flex-wit-main text-4xl sm:text-5xl md:text-6xl leading-tight">{title}</h1>
 	{#if subtitle}
 		<p class="text-lg text-secondary">{subtitle}</p>
 	{/if}
 </div>
+
+{#if back}
+	{@const { href, label } = back}
+	<div class="mt-4 peak gap-3 sm:gap-4 px-4 flex flex-wrap items-center justify-center">
+		<Button variant="outlined" onclick={() => ($selected = href)}
+			><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+				><path
+					fill="currentColor"
+					d="M6.325 12.85q-.225-.15-.337-.375T5.874 12t.113-.475t.337-.375l8.15-5.175q.125-.075.263-.112T15 5.825q.4 0 .7.288t.3.712v10.35q0 .425-.3.713t-.7.287q-.125 0-.262-.038t-.263-.112z"
+				/></svg
+			>
+			Back to {label}
+		</Button>
+	</div>
+{/if}
 
 <div class="px-4 sm:px-6 mt-8 pb-16 flex justify-center">
 	<div class="catalog max-w-3xl gap-6 text-secondary flex w-full flex-col">
@@ -58,11 +71,6 @@
 			'YTFI' 738,
 			'YTLC' 514,
 			'YTUC' 712;
-	}
-
-	.back {
-		text-decoration: underline;
-		text-underline-offset: 0.18em;
 	}
 
 	.source {
