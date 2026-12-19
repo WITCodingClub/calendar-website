@@ -110,9 +110,7 @@
 
 <TopBar />
 
-<div
-	class="relative flex min-h-screen flex-col overflow-hidden overflow-x-hidden overflow-y-hidden"
->
+<div class="relative flex min-h-screen flex-col overflow-clip">
 	{#key page.url.pathname}
 		<div
 			in:fly={inParams}
