@@ -48,6 +48,9 @@
 		>
 		All guides
 	</Button>
+	<Button variant="outlined" onclick={() => ($selected = '/catalog')}>
+		To Course Catalog search
+	</Button>
 	{#each DOCS as doc (doc.slug)}
 		{#if doc.slug !== data.slug}
 			<Button variant="outlined" onclick={() => ($selected = docPath(doc.slug))}>{doc.title}</Button
