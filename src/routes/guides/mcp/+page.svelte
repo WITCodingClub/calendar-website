@@ -78,7 +78,11 @@
 	<p>You need a WIT-Calendar account. If you have used the extension, you already have one.</p>
 
 	<h2 id="claude">Connect Claude / Claude Code</h2>
-	<p>Visit our <a href="https://claude.ai/directory/connectors/witcal" target="_blank">official Claude MCP connector page</a>, then click Add.</p>
+	<p>
+		Visit our <a href="https://claude.ai/directory/connectors/witcal" target="_blank"
+			>official Claude MCP connector page</a
+		>, then click Add.
+	</p>
 
 	<h2 id="chatgpt">Connect ChatGPT</h2>
 	<ol>
