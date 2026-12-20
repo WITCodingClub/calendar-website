@@ -18,9 +18,9 @@
 		or a passkey. Once you're signed in, you should see the Overview page.
 	</p>
 	<Screenshot
-		src="/guides/dashboard/signin.webp"
-		width={2560}
-		height={1362}
+		src="/guides/dashboard/sign-in.webp"
+		width={736}
+		height={718}
 		maxWidth={400}
 		alt="The dashboard's Sign in page, with the Google and passkey buttons"
 	/>
@@ -40,8 +40,8 @@
 	</p>
 	<Screenshot
 		src="/guides/dashboard/overview.webp"
-		width={2082}
-		height={1352}
+		width={2560}
+		height={1305}
 		alt="The dashboard's Overview page, with the menu on the side, the current and next term, and the calendar connection"
 	/>
 
@@ -79,7 +79,7 @@
 			alt="The Advanced editing reference, listing the variables you can use in event titles, descriptions, and locations"
 		/>
 		<Screenshot
-			src="/guides/dashboard/uni-events.webp"
+			src="/guides/dashboard/uni-events-prefs.webp"
 			width={1216}
 			height={1074}
 			alt="The University Calendar Events settings, with the sync checkbox and the categories to sync"
@@ -121,8 +121,8 @@
 	</p>
 	<Screenshot
 		src="/guides/dashboard/ics-url.webp"
-		width={617}
-		height={563}
+		width={1061}
+		height={916}
 		maxWidth={400}
 		alt="The ICS URL, with the Your personal ICS URL and the Copy button"
 	/>
@@ -162,6 +162,99 @@
 		for the extension, not the dashboard.
 	</p>
 
+	<h2 id="courses">Courses</h2>
+	<p>
+		<strong>Courses</strong> lists every course in the WIT catalog, with its credits and the terms
+		it's usually offered. Search by code or title, such as "COMP 2350" or "data structures", and
+		choose a term under <strong>Offered in</strong> to see only the courses offered then. Open a course
+		to see its description, prerequisites, and sections.
+	</p>
+	<Screenshot
+		src="/guides/dashboard/courses.webp"
+		width={1132}
+		height={1307}
+		maxWidth={560}
+		alt="The Courses page, with the search box, the Offered in menu, and the list of courses with their credits and terms"
+	/>
+
+	<h2 id="instructors">Instructors</h2>
+	<p>
+		<strong>Instructors</strong> lists everyone who teaches a section at WIT, with ratings from Rate
+		My Professors. Search by name, and choose a term under <strong>Teaching in</strong> to see who teaches
+		then.
+	</p>
+	<p>
+		Open an instructor to see their rating, difficulty, how many students would take them again, and
+		recent reviews. Choose a <strong>Term</strong> to see the sections they teach, with times,
+		rooms, and open seats. <strong>All reviews on Rate My Professors</strong> opens their page there.
+	</p>
+	<ScreenshotRow>
+		<Screenshot
+			src="/guides/dashboard/instructors.webp"
+			width={1126}
+			height={1284}
+			maxWidth={400}
+			alt="The Instructors page, with the name search, the Teaching in menu, and the list of instructors"
+		/>
+	</ScreenshotRow>
+	<ScreenshotRow>
+		<Screenshot
+			src="/guides/dashboard/instructor-view-ratings.webp"
+			width={739}
+			height={834}
+			alt="An instructor's page, with their Rate My Professors ratings and recent reviews"
+		/>
+		<Screenshot
+			src="/guides/dashboard/instructor-view-sections.webp"
+			width={714}
+			height={860}
+			alt="An instructor's page, with their sections in one term"
+		/>
+	</ScreenshotRow>
+
+	<h2 id="finals">Finals</h2>
+	<p>
+		<strong>Finals</strong> shows the Registrar's final exam schedule for a term, by day, with each
+		exam's time, room, and instructor. Search by course code, title, or CRN. Your own exams have a
+		<strong>Yours</strong> badge. Check <strong>Only my exams</strong> to see just yours.
+	</p>
+	<p>
+		If the newest term's schedule isn't out yet, the page says so and shows the newest one there is.
+	</p>
+	<ScreenshotRow>
+		<Screenshot
+			src="/guides/dashboard/finals.webp"
+			width={1096}
+			height={1306}
+			alt="The Finals page for Fall 2026, with the search box, the Term menu, the Only my exams checkbox, and the exams by day"
+		/>
+		<Screenshot
+			src="/guides/dashboard/finals-yours-only.webp"
+			width={1096}
+			height={885}
+			alt="The Finals page with Only my exams checked, showing three exams with a Yours badge"
+		/>
+	</ScreenshotRow>
+
+	<h2 id="events">Events</h2>
+	<p>
+		<strong>University Events</strong> lists holidays, term dates, registration, deadlines, and
+		campus events from the WIT calendar. Search by name, choose a <strong>Type</strong>, and check
+		<strong>Past events</strong> to include events that already happened. Select
+		<strong>Details</strong>
+		under an event to see more about it.
+	</p>
+	<p>
+		To add these events to your calendar, turn them on in <a href="#preferences">Preferences</a>.
+	</p>
+	<Screenshot
+		src="/guides/dashboard/uni-events.webp"
+		width={1100}
+		height={1261}
+		maxWidth={560}
+		alt="The University Events page, with the search box, the Type menu, the Past events checkbox, and events with their type badges"
+	/>
+
 	<h2 id="settings">Settings</h2>
 	<ul>
 		<li>
@@ -182,9 +275,9 @@
 	</ul>
 	<Screenshot
 		src="/guides/dashboard/settings.webp"
-		width={616}
-		height={563}
-		maxWidth={400}
+		width={700}
+		height={600}
+		maxWidth={500}
 		alt="Settings, with the account details and Sign out"
 	/>
 
