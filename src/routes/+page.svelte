@@ -222,6 +222,9 @@
 			<!-- eslint-disable svelte/no-navigation-without-resolve -->
 			<ul class="resource-list">
 				<li>
+					<a href={resolve('/catalog')}>Search the course catalog and faculty directory</a>
+				</li>
+				<li>
 					<a href="/docs/api" data-sveltekit-reload>Course Catalog API reference</a>
 					<span class="resource-note"
 						>also as <a href="/docs/api.md" data-sveltekit-reload>markdown</a></span
