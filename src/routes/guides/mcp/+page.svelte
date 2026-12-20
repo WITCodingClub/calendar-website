@@ -78,30 +78,11 @@
 	<p>You need a WIT-Calendar account. If you have used the extension, you already have one.</p>
 
 	<h2 id="claude">Connect Claude / Claude Code</h2>
-	<ol>
-		<li>In Claude, open <strong>Settings</strong>, then <strong>Customize</strong>.</li>
-		<li>
-			Click the <strong>+ Add</strong> button in the top right corner of the screen, then select
-			<strong>+ Add custom connector</strong>.
-		</li>
-		<li>Enter <CopyText text={MCP_URL} inline /> as the URL.</li>
-		<li>
-			Claude opens WIT-Calendar in your browser. <a href="#allow"
-				>Sign in and allow the connection</a
-			>.
-		</li>
-	</ol>
-	<Screenshot
-		src="/guides/mcp/add-custom-connector-claude.webp"
-		width={1029}
-		height={801}
-		maxWidth={600}
-		alt="Claude's Add custom connector dialog, with the name WIT-Calendar and the MCP server address filled in"
-	/>
-
-	<p>For Claude Code, run this command in your terminal:</p>
-	<CopyText text="claude mcp add --transport http wit-calendar {MCP_URL}" />
-	<p>Then run <code>/mcp</code> in Claude Code, and choose <strong>wit-calendar</strong>.</p>
+	<p>
+		Visit our <a href="https://claude.ai/directory/connectors/witcal" target="_blank"
+			>official Claude MCP connector page</a
+		>, then click Add.
+	</p>
 
 	<h2 id="chatgpt">Connect ChatGPT</h2>
 	<ol>
